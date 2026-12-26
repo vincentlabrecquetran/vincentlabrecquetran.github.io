@@ -116,11 +116,37 @@
       page-break-inside: avoid;
     }
 
-    /* Quand un projet a plusieurs images ou data-size="full", la galerie passe en pleine largeur en dessous */
+    /* Quand un projet a plusieurs images, data-size="full", ou data-pos="bottom"/"top" */
     .project.multi-img,
-    .project.layout-full {
+    .project.layout-full,
+    .project[data-pos="bottom"],
+    .project[data-pos="top"] {
       grid-template-columns: 1fr;
       gap: 12px;
+    }
+
+    /* Image à gauche du texte */
+    .project[data-pos="left"] {
+      grid-template-columns: var(--side-w) 1fr;
+    }
+    .project[data-pos="left"] .media-grid {
+      order: -1;
+    }
+
+    /* Image au-dessus du texte */
+    .project[data-pos="top"] .media-grid {
+      order: -1;
+    }
+
+    /* Saut de page manuel avant un projet (pour le PDF) */
+    .project[data-page-break="before"] {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    /* Masquer un projet temporairement (sans le supprimer) */
+    .project[data-hidden="true"] {
+      display: none !important;
     }
 
     /* Préréglages de taille (data-size) */
@@ -219,6 +245,19 @@
       background: #ffffff;
     }
 
+    .media-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .media-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
     /* ─── RESPONSIVE MOBILE ─── */
     @media (max-width: 680px) {
       .project {
@@ -269,9 +308,15 @@
       }
 
       .project.multi-img,
-      .project.layout-full {
+      .project.layout-full,
+      .project[data-pos="bottom"],
+      .project[data-pos="top"] {
         grid-template-columns: 1fr;
         gap: 10px;
+      }
+
+      .project[data-pos="left"] {
+        grid-template-columns: var(--side-w-print) 1fr;
       }
 
       .project.multi-img .media {
@@ -304,13 +349,18 @@
 
     <!--
       GUIDE RAPIDE POUR MODIFIER LES PROJETS / IMAGES :
-      - data-project="01"           → Numéro affiché et dossier images/01/
-      - data-imgs="1.jpg, 2.jpg"    → Liste des images (séparées par des virgules)
-      - data-size="md"              → Taille du bloc image (1 image) : sm | md | lg | full | ex: 320px
-      - data-weights="2, 1, 1"      → Proportions en galerie (plusieurs images), ex: 2x plus large pour la 1re
-      - data-height="220px"         → Hauteur des images en galerie (optionnel)
-      - data-ratio="4/3"            → Format du cadre (1 image) : 4/3 | 3/4 | 16/9 | 1/1 | auto
-      - data-fit="cover"            → cover (remplit, peut rogner) | contain (image entière, sans rogner)
+      - data-project="01"            → Numéro affiché et dossier images/01/
+      - data-imgs="1.jpg, 2.jpg"     → Liste des images (séparées par des virgules)
+      - data-pos="right"             → Position des images : right | left | bottom | top
+      - data-size="md"               → Taille du bloc image (côté) : sm | md | lg | full | ex: 320px
+      - data-weights="2, 1, 1"       → Proportions en galerie (plusieurs images), ex: 2x plus large pour la 1re
+      - data-cols="2"                → Nombre fixe de colonnes en galerie (optionnel)
+      - data-height="220px"          → Hauteur des images en galerie (optionnel)
+      - data-ratio="4/3"             → Format du cadre (1 image) : 4/3 | 3/4 | 16/9 | 1/1 | auto
+      - data-fit="cover"             → cover (remplit, peut rogner) | contain (image entière, sans rogner)
+      - data-captions="A | B | C"    → Légendes sous chaque image (séparées par |)
+      - data-page-break="before"     → Force une nouvelle page PDF avant ce projet
+      - data-hidden="true"           → Masque ce projet temporairement (sans le supprimer)
     -->
 
     <!-- SECTION 1 : CONCEPTION & INTÉGRATION -->
@@ -481,9 +531,16 @@
       const badge = card.querySelector('.project-num');
       if (badge) badge.textContent = id;
 
+      const pos = (card.getAttribute('data-pos') || '').trim();
+      if (pos === 'bottom' || pos === 'top') {
+        card.classList.add('layout-full');
+      }
+
       if (files.length > 1) {
         card.classList.add('multi-img');
 
+        // Nombre fixe de colonnes (ex: data-cols="2")
+        const colsAttr = parseInt((card.getAttribute('data-cols') || '').trim(), 10);
         // Proportions des colonnes en galerie (ex: data-weights="2, 1, 1" → "2fr 1fr 1fr")
         const rawWeights = (card.getAttribute('data-weights') || '').trim();
         if (rawWeights) {
@@ -492,19 +549,28 @@
             const cols = files.map((_, i) => `${weights[i] || 1}fr`).join(' ');
             card.style.setProperty('--gallery-cols', cols);
           }
+        } else if (!Number.isNaN(colsAttr) && colsAttr > 0) {
+          card.style.setProperty('--gallery-cols', `repeat(${colsAttr}, 1fr)`);
         }
       }
+
+      // Légendes optionnelles séparées par "|" (ex: data-captions="Avant | Après")
+      const rawCaptions = (card.getAttribute('data-captions') || '').trim();
+      const captions = rawCaptions ? rawCaptions.split('|').map((s) => s.trim()) : [];
 
       const grid = card.querySelector('.media-grid');
       if (!grid) return;
 
       files.forEach((file, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'media-wrap';
+
         const box = document.createElement('div');
         box.className = 'media';
 
         const img = document.createElement('img');
         img.src = `images/${id}/${file}?v=${IMG_CACHE_V}`;
-        img.alt = `Projet ${id} — image ${idx + 1}`;
+        img.alt = captions[idx] || `Projet ${id} — image ${idx + 1}`;
         img.onload = () => box.classList.add('has-img');
         img.onerror = () => {
           img.remove();
@@ -512,7 +578,16 @@
         };
 
         box.appendChild(img);
-        grid.appendChild(box);
+        wrap.appendChild(box);
+
+        if (captions[idx]) {
+          const cap = document.createElement('div');
+          cap.className = 'media-caption';
+          cap.textContent = captions[idx];
+          wrap.appendChild(cap);
+        }
+
+        grid.appendChild(wrap);
       });
     });
   </script>
