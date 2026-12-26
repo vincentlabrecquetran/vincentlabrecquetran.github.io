@@ -4,374 +4,367 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vincent Labrecque-Tran — Portfolio Génie mécanique</title>
-  <meta name="description" content="Portfolio de projets en génie mécanique et conception CAO — Vincent Labrecque-Tran, Polytechnique Montréal." />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --soft: #f3f4f6;
       --accent: #0f4c81;
-      --accent-soft: #eff6ff;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: var(--sans);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      font-size: 14.5px;
     }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container {
-      max-width: 920px;
+    .page {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 48px 20px 80px;
+      padding: 36px 24px 60px;
     }
 
     /* ─── EN-TÊTE ─── */
     header {
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 48px;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--text);
+      margin-bottom: 28px;
     }
 
     h1 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-size: 1.75rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
-      margin-bottom: 12px;
     }
 
-    .intro {
+    .subtitle {
       color: var(--muted);
-      max-width: 65ch;
-      font-size: 1.02rem;
-      margin-bottom: 20px;
+      font-size: 0.95rem;
+      margin-top: 4px;
     }
 
-    .links {
+    .contact-line {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 14px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .btn:hover {
+    .contact-line a {
+      color: var(--accent);
       text-decoration: none;
-      border-color: var(--accent);
     }
 
-    .btn-primary {
+    .contact-line a:hover { text-decoration: underline; }
+
+    .print-btn {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
       background: var(--accent);
       color: #ffffff;
-      border-color: var(--accent);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
-    .btn-primary:hover {
-      background: #0c3d68;
-    }
+    .print-btn:hover { background: #0c3d68; }
 
-    /* ─── TITRES DE SECTION ─── */
+    /* ─── SECTIONS ─── */
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 24px;
-      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 28px 0 14px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* ─── PROJETS ─── */
-    .projects {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      margin-bottom: 56px;
-    }
-
+    /* ─── CARTES PROJETS ─── */
     .project {
       display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
+      grid-template-columns: 1fr 240px;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
       align-items: start;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
-    .project-media {
+    .project:last-child { border-bottom: none; }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-meta {
+      font-weight: 400;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .ps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ps-item {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .ps-label {
+      font-weight: 700;
+    }
+
+    /* ─── ZONE IMAGE ─── */
+    .media {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #f1f5f9;
-      border: 1px dashed #cbd5e1;
+      background: var(--soft);
+      border: 1px dashed var(--border);
       border-radius: 6px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.78rem;
       text-align: center;
-      padding: 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 8px;
     }
 
-    .project-media img {
+    .media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .project-meta {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 4px;
+    /* Quand l'image est présente, pas besoin de bordure pointillée */
+    .media.has-img {
+      border-style: solid;
+      padding: 0;
+      background: #ffffff;
     }
 
-    .project-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .project-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-
-    .project-points {
-      padding-left: 18px;
-      font-size: 0.92rem;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-
-    .project-points li {
-      margin-bottom: 4px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* ─── OUTILS & FOOTER ─── */
-    .tools-section {
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
-      margin-bottom: 40px;
-    }
-
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .tool-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-    }
-
-    .tool-box h3 {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .tool-box p {
-      font-size: 0.92rem;
-    }
-
-    footer {
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    @media (max-width: 720px) {
+    /* ─── RESPONSIVE MOBILE ─── */
+    @media (max-width: 680px) {
       .project {
         grid-template-columns: 1fr;
+      }
+      .media {
+        max-width: 320px;
+      }
+    }
+
+    /* ─── IMPRESSION / EXPORT PDF ─── */
+    @page {
+      size: letter;
+      margin: 12mm 14mm;
+    }
+
+    @media print {
+      body {
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      header {
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+      }
+
+      h2 {
+        margin: 18px 0 10px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .project {
+        grid-template-columns: 1fr 200px;
+        gap: 14px;
+        padding: 12px 0;
+      }
+
+      a {
+        color: var(--text);
+        text-decoration: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="page">
 
     <!-- EN-TÊTE -->
     <header>
-      <div class="eyebrow">Génie mécanique · Polytechnique Montréal</div>
-      <h1>Vincent Labrecque-Tran</h1>
-      <p class="intro">
-        Étudiant en génie mécanique et membre de la société technique <strong>Esteban</strong>.
-        Voici une sélection de mes projets de conception CAO, d'intégration mécanique et de prototypage.
-      </p>
-      <div class="links">
-        <a class="btn btn-primary" href="cv.pdf" target="_blank" rel="noreferrer">Télécharger mon CV (PDF)</a>
-        <a class="btn" href="mailto:vincentlabrecquetran@gmail.com">Courriel</a>
-        <a class="btn" href="https://github.com/vincentlabrecquetran" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/ton-profil" target="_blank" rel="noreferrer">LinkedIn</a>
+      <div>
+        <h1>Vincent Labrecque-Tran</h1>
+        <p class="subtitle">Portfolio de projets — Étudiant en génie mécanique (Polytechnique Montréal · Esteban)</p>
+        <div class="contact-line">
+          <a href="mailto:vincentlabrecquetran@gmail.com">vincentlabrecquetran@gmail.com</a>
+          <a href="https://github.com/vincentlabrecquetran" target="_blank" rel="noreferrer">github.com/vincentlabrecquetran</a>
+          <span>Montréal, QC</span>
+        </div>
       </div>
+      <button class="print-btn no-print" onclick="window.print()">Exporter en PDF</button>
     </header>
 
-    <!-- PROJETS -->
-    <main>
-      <h2>Projets</h2>
+    <!-- SECTION 1 : CONCEPTION & INTÉGRATION -->
+    <h2>Projets de conception</h2>
 
-      <div class="projects">
-
-        <!-- PROJET 1 : COPIER-COLLER CET ARTICLE POUR AJOUTER UN PROJET -->
-        <article class="project">
-          <div class="project-media">
-            <!-- Remplace ce texte par : <img src="images/boitier-dcu.png" alt="Rendu CAO du boîtier DCU"> -->
-            <span>Ajouter une image ici<br>(rendu CAO ou photo du prototype)</span>
-          </div>
-          <div>
-            <div class="project-meta">Esteban · 2025</div>
-            <h3 class="project-title">Boîtier DCU (Data Control Unit)</h3>
-            <p class="project-desc">
-              Conception d'un boîtier sur mesure pour protéger et intégrer une carte électronique embarquée dans le véhicule solaire.
-            </p>
-            <ul class="project-points">
-              <li><strong>Contraintes :</strong> intégration compacte, accès aux connecteurs et démontage rapide.</li>
-              <li><strong>Réalisation :</strong> modélisation CAO complète, gestion des dégagements et des points de fixation.</li>
-              <li><strong>Fabrication / Statut :</strong> à compléter (ex. impression 3D / usinage, testé sur véhicule).</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">CATIA / SolidWorks</span>
-              <span class="tag">Intégration PCB</span>
-              <span class="tag">Impression 3D / Usinage</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJET 2 -->
-        <article class="project">
-          <div class="project-media">
-            <!-- Remplace ce texte par : <img src="images/boitier-power.png" alt="Rendu CAO du boîtier Power et Aux"> -->
-            <span>Ajouter une image ici<br>(rendu CAO ou photo du prototype)</span>
-          </div>
-          <div>
-            <div class="project-meta">Esteban · 2025</div>
-            <h3 class="project-title">Boîtier Power &amp; Aux + Flashers</h3>
-            <p class="project-desc">
-              Enclos mécanique accueillant deux cartes électroniques distinctes avec gestion du câblage et de la maintenance.
-            </p>
-            <ul class="project-points">
-              <li><strong>Contraintes :</strong> séparation de deux PCBs, passage de harnais et accessibilité sur deux faces.</li>
-              <li><strong>Réalisation :</strong> conception d'une cloison interne et positionnement des ouvertures de connecteurs.</li>
-              <li><strong>Validation :</strong> vérification des interférences et documentation pour l'équipe électrique.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">CATIA 3DExperience</span>
-              <span class="tag">Assemblage</span>
-              <span class="tag">Documentation</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJET 3 -->
-        <article class="project">
-          <div class="project-media">
-            <span>Ajouter une image ici<br>(croquis, CAO ou prototype)</span>
-          </div>
-          <div>
-            <div class="project-meta">Polytechnique Montréal · Projet intégrateur</div>
-            <h3 class="project-title">Outil de manutention de charges lourdes</h3>
-            <p class="project-desc">
-              Conception d'un équipement visant à faciliter le déplacement sécuritaire de charges selon les normes SST.
-            </p>
-            <ul class="project-points">
-              <li><strong>Analyse :</strong> étude de marché, définition du cahier des charges et critères ergonomiques.</li>
-              <li><strong>Conception :</strong> choix des matériaux, dimensionnement préliminaire et modélisation CAO.</li>
-              <li><strong>Travail d'équipe :</strong> rédaction du rapport technique et présentation finale.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">SolidWorks</span>
-              <span class="tag">Normes SST</span>
-              <span class="tag">Conception mécanique</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- OUTILS (SIMPLE, SANS POURCENTAGES) -->
-      <section class="tools-section">
-        <h2>Outils principaux</h2>
-        <div class="tools-grid">
-          <div class="tool-box">
-            <h3>CAO 3D &amp; Dessin</h3>
-            <p>CATIA V5, CATIA 3DExperience, SolidWorks, AutoCAD</p>
-          </div>
-          <div class="tool-box">
-            <h3>Programmation &amp; Calcul</h3>
-            <p>Python, Excel / VBA</p>
-          </div>
-          <div class="tool-box">
-            <h3>Langues</h3>
-            <p>Français (natif), Anglais (fonctionnel)</p>
-          </div>
+    <article class="project">
+      <div>
+        <h3 class="project-title">Évolution d'un montage électronique : Breadboard → Perfboard → PCB</h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème (breadboard) :</span> Les fils partent dans toutes les directions, sans indications. Il est difficile de suivre le circuit, de trouver une erreur, et un fil peut se débrancher au moindre mouvement.</p>
+          <p class="ps-item"><span class="ps-label">Solution envisagée (perfboard) :</span> Les composants sont soudés, ce qui réduit les fils volants et les faux contacts. Par contre, rien n'est identifié sur la carte : il est difficile de savoir quoi souder et où. En cas de bris, le problème est dur à repérer et refaire la carte demande de tout ressouder.</p>
+          <p class="ps-item"><span class="ps-label">Solution choisie (PCB) :</span> Les connexions sont intégrées à la carte sous forme de pistes, ce qui élimine presque tous les fils. La sérigraphie indique l'emplacement de chaque composant. Le montage est compact, robuste et reproductible : en cas de bris, il suffit de commander une autre carte et d'y souder les composants.</p>
         </div>
-      </section>
-    </main>
+      </div>
+      <div class="media">
+        <!-- Pour ajouter une image : ajoute class="media has-img" et remplace le <span> par <img src="images/pcb.jpg" alt="Montage PCB"> -->
+        <span>Image : images/pcb.jpg</span>
+      </div>
+    </article>
 
-    <footer>
-      <span>Vincent Labrecque-Tran — Montréal, QC</span>
-      <span>Hébergé gratuitement sur GitHub Pages</span>
-    </footer>
+    <article class="project">
+      <div>
+        <h3 class="project-title">Batterie de la voiture solaire <span class="project-meta">· Esteban 13</span></h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Conception de la batterie de la voiture solaire Esteban 13.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> En cours…</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/batterie-esteban13.jpg</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project-title">Boîtiers pour cartes de circuits imprimés (PCB)</h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Protéger les cartes de circuits imprimés tout en laissant l'accès aux connecteurs.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Conception de boîtiers en impression 3D et/ou matériaux composites.</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/boitiers-pcb.jpg</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project-title">Couvercles d'impound batterie <span class="project-meta">· American Solar Car Challenge 2026</span></h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Règle d'impound de l'<em>American Solar Car Challenge 2026</em> : empêcher l'accès aux connecteurs d'alimentation de la batterie.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Couvercles en impression 3D permettant de bloquer l'accès aux connecteurs (détails à compléter).</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/impound-covers.jpg</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project-title">Accessoires esthétiques pour robot</h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Robot fabriqué en tôle (<em>sheet metal</em>), donc ne ressemblant pas assez à un dragon.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Conception et ajout d'accessoires en impression 3D.</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/robot-dragon.jpg</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project-title">Boîtier de manette</h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> La manette est uniquement constituée d'un PCB nu.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Boîtier intégrant les boutons, le PCB et la batterie, avec une ouverture dédiée au connecteur USB-C pour recharger la manette.</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/boitier-manette.jpg</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project-title">Chariot élévateur avec cric</h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Soulever et déplacer des charges lourdes.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Chariot équipé d'un cric (conception du cric et de l'assemblage complet).</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/chariot-cric.jpg</span>
+      </div>
+    </article>
+
+    <!-- SECTION 2 : PROJETS DE FABRICATION -->
+    <h2>Projets de fabrication</h2>
+
+    <article class="project">
+      <div>
+        <h3 class="project-title">Gabarit d'habitacle en PVC <span class="project-meta">· Bridgestone World Solar Challenge 2027</span></h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Fabriquer un gabarit (<em>PVC pad</em>) selon les règles du <em>Bridgestone World Solar Challenge 2027</em> pour tester l'espace d'un occupant dans le véhicule.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Afin de limiter la quantité de tuyaux en PVC à acheter, utilisation de restants de carton pour compléter le gabarit.</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/gabarit-pvc.jpg</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3 class="project-title">Chevalet d'atelier en bois de récupération</h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Chevalet perdu en compétition ; besoin d'en refaire un avec les retailles et restants de bois disponibles à l'atelier pour économiser.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Comme il ne restait plus de plaque assez épaisse pour le deuxième chevalet, son moment d'inertie était trop bas ; ajout de renforts pour empêcher la flexion.</p>
+        </div>
+      </div>
+      <div class="media">
+        <span>Image : images/chevalet.jpg</span>
+      </div>
+    </article>
 
   </div>
 </body>
