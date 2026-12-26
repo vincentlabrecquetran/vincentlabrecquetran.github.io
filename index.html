@@ -108,12 +108,33 @@
       page-break-inside: avoid;
     }
 
+    /* Quand un projet a plusieurs images, la galerie passe en pleine largeur en dessous */
+    .project.multi-img {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
     .project:last-child { border-bottom: none; }
 
     .project-title {
       font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
     .project-meta {
@@ -137,7 +158,18 @@
       font-weight: 700;
     }
 
-    /* ─── ZONE IMAGE ─── */
+    /* ─── ZONE IMAGES ─── */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .project.multi-img .media-grid {
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+
     .media {
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -161,7 +193,6 @@
       display: block;
     }
 
-    /* Quand l'image est présente, pas besoin de bordure pointillée */
     .media.has-img {
       border-style: solid;
       padding: 0;
@@ -173,7 +204,7 @@
       .project {
         grid-template-columns: 1fr;
       }
-      .media {
+      .project:not(.multi-img) .media-grid {
         max-width: 320px;
       }
     }
@@ -217,6 +248,11 @@
         padding: 12px 0;
       }
 
+      .project.multi-img {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
       a {
         color: var(--text);
         text-decoration: none;
@@ -241,131 +277,182 @@
       <button class="print-btn no-print" onclick="window.print()">Exporter en PDF</button>
     </header>
 
+    <!--
+      ASTUCE :
+      - Pour changer le numéro d'un projet : modifie data-project="01" (et le dossier dans images/).
+      - Pour mettre 1 image : data-imgs="1.jpg"
+      - Pour mettre plusieurs images : sépare-les par des virgules, ex: data-imgs="1.jpg, 2.jpg, 3.jpg"
+        (les fichiers doivent être dans images/<numéro>/, ex: images/01/1.jpg, images/01/2.jpg, etc.)
+    -->
+
     <!-- SECTION 1 : CONCEPTION & INTÉGRATION -->
     <h2>Projets de conception</h2>
 
-    <article class="project">
+    <article class="project" data-project="01" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Évolution d'un montage électronique : Breadboard → Perfboard → PCB</h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Évolution d'un montage électronique : Breadboard → Perfboard → PCB</span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème (breadboard) :</span> Les fils partent dans toutes les directions, sans indications. Il est difficile de suivre le circuit, de trouver une erreur, et un fil peut se débrancher au moindre mouvement.</p>
           <p class="ps-item"><span class="ps-label">Solution envisagée (perfboard) :</span> Les composants sont soudés, ce qui réduit les fils volants et les faux contacts. Par contre, rien n'est identifié sur la carte : il est difficile de savoir quoi souder et où. En cas de bris, le problème est dur à repérer et refaire la carte demande de tout ressouder.</p>
           <p class="ps-item"><span class="ps-label">Solution choisie (PCB) :</span> Les connexions sont intégrées à la carte sous forme de pistes, ce qui élimine presque tous les fils. La sérigraphie indique l'emplacement de chaque composant. Le montage est compact, robuste et reproductible : en cas de bris, il suffit de commander une autre carte et d'y souder les composants.</p>
         </div>
       </div>
-      <div class="media">
-        <!-- Pour ajouter une image : ajoute class="media has-img" et remplace le <span> par <img src="images/pcb.jpg" alt="Montage PCB"> -->
-        <span>Image : images/pcb.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
-    <article class="project">
+    <article class="project" data-project="02" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Batterie de la voiture solaire <span class="project-meta">· Esteban 13</span></h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Batterie de la voiture solaire <span class="project-meta">· Esteban 13</span></span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Conception de la batterie de la voiture solaire Esteban 13.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> En cours…</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/batterie-esteban13.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
-    <article class="project">
+    <article class="project" data-project="03" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Boîtiers pour cartes de circuits imprimés (PCB)</h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Boîtiers pour cartes de circuits imprimés (PCB)</span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Protéger les cartes de circuits imprimés tout en laissant l'accès aux connecteurs.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> Conception de boîtiers en impression 3D et/ou matériaux composites.</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/boitiers-pcb.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
-    <article class="project">
+    <article class="project" data-project="04" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Couvercles d'impound batterie <span class="project-meta">· American Solar Car Challenge 2026</span></h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Couvercles d'impound batterie <span class="project-meta">· American Solar Car Challenge 2026</span></span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Règle d'impound de l'<em>American Solar Car Challenge 2026</em> : empêcher l'accès aux connecteurs d'alimentation de la batterie.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> Couvercles en impression 3D permettant de bloquer l'accès aux connecteurs (détails à compléter).</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/impound-covers.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
-    <article class="project">
+    <article class="project" data-project="05" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Accessoires esthétiques pour robot</h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Accessoires esthétiques pour robot</span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Robot fabriqué en tôle (<em>sheet metal</em>), donc ne ressemblant pas assez à un dragon.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> Conception et ajout d'accessoires en impression 3D.</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/robot-dragon.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
-    <article class="project">
+    <article class="project" data-project="06" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Boîtier de manette</h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Boîtier de manette</span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> La manette est uniquement constituée d'un PCB nu.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> Boîtier intégrant les boutons, le PCB et la batterie, avec une ouverture dédiée au connecteur USB-C pour recharger la manette.</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/boitier-manette.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
-    <article class="project">
+    <article class="project" data-project="07" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Chariot élévateur avec cric</h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Chariot élévateur avec cric</span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Soulever et déplacer des charges lourdes.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> Chariot équipé d'un cric (conception du cric et de l'assemblage complet).</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/chariot-cric.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
     <!-- SECTION 2 : PROJETS DE FABRICATION -->
     <h2>Projets de fabrication</h2>
 
-    <article class="project">
+    <article class="project" data-project="08" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Gabarit d'habitacle en PVC <span class="project-meta">· Bridgestone World Solar Challenge 2027</span></h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Gabarit d'habitacle en PVC <span class="project-meta">· Bridgestone World Solar Challenge 2027</span></span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Fabriquer un gabarit (<em>PVC pad</em>) selon les règles du <em>Bridgestone World Solar Challenge 2027</em> pour tester l'espace d'un occupant dans le véhicule.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> Afin de limiter la quantité de tuyaux en PVC à acheter, utilisation de restants de carton pour compléter le gabarit.</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/gabarit-pvc.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
-    <article class="project">
+    <article class="project" data-project="09" data-imgs="1.jpg">
       <div>
-        <h3 class="project-title">Chevalet d'atelier en bois de récupération</h3>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Chevalet d'atelier en bois de récupération</span>
+        </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Chevalet perdu en compétition ; besoin d'en refaire un avec les retailles et restants de bois disponibles à l'atelier pour économiser.</p>
           <p class="ps-item"><span class="ps-label">Solution :</span> Comme il ne restait plus de plaque assez épaisse pour le deuxième chevalet, son moment d'inertie était trop bas ; ajout de renforts pour empêcher la flexion.</p>
         </div>
       </div>
-      <div class="media">
-        <span>Image : images/chevalet.jpg</span>
-      </div>
+      <div class="media-grid"></div>
     </article>
 
   </div>
+
+  <script>
+    document.querySelectorAll('.project[data-project]').forEach((card) => {
+      const id = card.getAttribute('data-project').trim();
+      const rawImgs = card.getAttribute('data-imgs') || '1.jpg';
+      const files = rawImgs.split(',').map((s) => s.trim()).filter(Boolean);
+
+      const badge = card.querySelector('.project-num');
+      if (badge) badge.textContent = id;
+
+      if (files.length > 1) {
+        card.classList.add('multi-img');
+      }
+
+      const grid = card.querySelector('.media-grid');
+      if (!grid) return;
+
+      files.forEach((file, idx) => {
+        const box = document.createElement('div');
+        box.className = 'media';
+
+        const img = document.createElement('img');
+        img.src = `images/${id}/${file}`;
+        img.alt = `Projet ${id} — image ${idx + 1}`;
+        img.onload = () => box.classList.add('has-img');
+        img.onerror = () => {
+          img.remove();
+          box.innerHTML = `<span>images/${id}/${file}</span>`;
+        };
+
+        box.appendChild(img);
+        grid.appendChild(box);
+      });
+    });
+  </script>
 </body>
 </html>
