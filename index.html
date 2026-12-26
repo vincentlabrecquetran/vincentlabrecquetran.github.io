@@ -441,7 +441,7 @@
         box.className = 'media';
 
         const img = document.createElement('img');
-        img.src = `images/${id}/${file}`;
+        img.src = `images/${id}/${file}?v=2`;
         img.alt = `Projet ${id} — image ${idx + 1}`;
         img.onload = () => box.classList.add('has-img');
         img.onerror = () => {
