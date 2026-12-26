@@ -141,6 +141,34 @@
 
     .print-btn:hover { background: var(--accent-hover); }
 
+    /* ─── CODE QR (version en ligne / PDF) ─── */
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .qr-box img {
+      width: 68px;
+      height: 68px;
+      display: block;
+    }
+
     /* ─── SECTIONS ─── */
     h2 {
       font-size: 1.05rem;
@@ -423,6 +451,16 @@
       }
     }
 
+    @media (max-width: 520px) {
+      .qr-box {
+        display: none;
+      }
+      .header-actions {
+        align-items: stretch;
+        width: 100%;
+      }
+    }
+
     @media (max-width: 440px) {
       h1 {
         font-size: 1.45rem;
@@ -479,6 +517,11 @@
       header {
         margin-bottom: 16px;
         padding-bottom: 10px;
+        flex-wrap: nowrap;
+      }
+
+      .qr-box {
+        display: flex !important;
       }
 
       h2 {
@@ -530,7 +573,13 @@
           <span>Montréal, QC</span>
         </div>
       </div>
-      <button class="print-btn no-print" onclick="window.print()">Exporter en PDF</button>
+      <div class="header-actions">
+        <button class="print-btn no-print" onclick="window.print()">Exporter en PDF</button>
+        <a class="qr-box" href="https://vincentlabrecquetran.github.io/" target="_blank" rel="noreferrer" title="Ouvrir la version en ligne">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=4&amp;data=https%3A%2F%2Fvincentlabrecquetran.github.io%2F" alt="Code QR vers vincentlabrecquetran.github.io" />
+          <span>Version en ligne</span>
+        </a>
+      </div>
     </header>
 
     <!--
