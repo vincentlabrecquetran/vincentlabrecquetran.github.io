@@ -570,6 +570,7 @@
         <div class="contact-line">
           <a href="mailto:vincentlabrecquetran@gmail.com">vincentlabrecquetran@gmail.com</a>
           <a href="https://github.com/vincentlabrecquetran" target="_blank" rel="noreferrer">github.com/vincentlabrecquetran</a>
+          <a href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noreferrer">LinkedIn (à remplacer)</a>
           <span>Montréal, QC</span>
         </div>
       </div>
@@ -584,7 +585,9 @@
 
     <!--
       GUIDE RAPIDE POUR MODIFIER LES PROJETS / IMAGES :
-      - data-project="01"            → Numéro affiché et dossier images/01/
+      - data-folder="chariot"        → Nom fixe du dossier dans images/ (ex: images/chariot/)
+      - Ordre / numérotation         → Déplace simplement le bloc <article> plus haut ou plus bas ;
+                                       les numéros affichés (01, 02, ...) se recalculent tout seuls !
       - data-imgs="1.jpg, 2.jpg"     → Liste des images (séparées par des virgules)
       - data-pos="right"             → Position des images : right | left | bottom | top
       - data-size="md"               → Taille du bloc image (côté) : sm | md | lg | full | ex: 320px
@@ -604,10 +607,24 @@
       - data-hidden="true"           → Masque ce projet temporairement (sans le supprimer)
     -->
 
-    <!-- SECTION 1 : CONCEPTION & INTÉGRATION -->
-    <h2>Projets de conception</h2>
+    <!-- SECTION 1 : CONCEPTION -->
+    <h2>Conception</h2>
 
-    <article class="project" data-project="01" data-imgs="1.jpg" data-size="md" data-ratio="3/4" data-fit="cover">
+    <article class="project" data-folder="chariot" data-imgs="1.jpg, 2.jpg, 3.jpg, 4.jpg, 5.jpg, 6.jpg" data-cols="3" data-height="185px" data-captions="Position haute | Position basse | Réglage au cric | Test ergonomique VR | Guides linéaires | Vue d'ensemble" data-tags="CATIA Human Design, Roulements linéaires">
+      <div>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Chariot élévateur avec cric</span>
+        </h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Soulever et déplacer des charges lourdes. Avec un seul cric, la plateforme était instable à cause des jeux mécaniques.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Chariot équipé d'un cric (conception du cric et de l'assemblage complet). Des roulements à billes linéaires ont été combinés aux poignées extensibles afin d'offrir deux guides au cric et éliminer l'instabilité. J'ai également réalisé les tests de facilité d'utilisation (ergonomie) avec <em>CATIA Human Design</em>.</p>
+        </div>
+      </div>
+      <div class="media-grid"></div>
+    </article>
+
+    <article class="project" data-folder="pcb-dragon" data-imgs="1.jpg" data-size="md" data-ratio="3/4" data-fit="cover" data-captions="PCB assemblé et testé" data-tags="PCB, Soudure, Sertissage">
       <div>
         <h3 class="project-title">
           <span class="project-num"></span>
@@ -622,35 +639,21 @@
       <div class="media-grid"></div>
     </article>
 
-    <article class="project" data-project="02" data-imgs="1.jpg" data-size="md">
+    <article class="project" data-folder="boitiers-pcb" data-imgs="1.jpg" data-size="md" data-captions="Boîtier pour PCB" data-tags="Impression 3D, Composites, Esteban 12">
       <div>
         <h3 class="project-title">
           <span class="project-num"></span>
-          <span>Batterie de la voiture solaire <span class="project-meta">· Esteban 13</span></span>
-        </h3>
-        <div class="ps-list">
-          <p class="ps-item"><span class="ps-label">Problème :</span> Conception de la batterie de la voiture solaire Esteban 13.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> En cours…</p>
-        </div>
-      </div>
-      <div class="media-grid"></div>
-    </article>
-
-    <article class="project" data-project="03" data-imgs="1.jpg" data-size="md">
-      <div>
-        <h3 class="project-title">
-          <span class="project-num"></span>
-          <span>Boîtiers en impression 3D</span>
+          <span>Boîtiers pour cartes de circuits imprimés (PCB)</span>
         </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Protéger les cartes de circuits imprimés tout en laissant l'accès aux connecteurs, et les intégrer dans un espace restreint.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> Conception de boîtiers en impression 3D, destinés à la voiture solaire <strong>Esteban 12</strong> ainsi qu'au PCB de mon robot dragon, incluant leur positionnement et la vérification qu'ils entrent dans l'espace disponible.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Conception de boîtiers en impression 3D pour la voiture solaire <strong>Esteban 12</strong> et pour le PCB de mon robot dragon, incluant leur positionnement et la vérification qu'ils entrent dans l'espace disponible. J'ai aussi fabriqué des boîtiers en matériaux composites à l'atelier pour <strong>Esteban 12</strong>.</p>
         </div>
       </div>
       <div class="media-grid"></div>
     </article>
 
-    <article class="project" data-project="04" data-imgs="1.jpg" data-size="md">
+    <article class="project" data-folder="impound" data-imgs="1.jpg" data-size="md" data-captions="Couvercle d'impound" data-tags="Impression 3D, ASC 2026">
       <div>
         <h3 class="project-title">
           <span class="project-num"></span>
@@ -658,27 +661,13 @@
         </h3>
         <div class="ps-list">
           <p class="ps-item"><span class="ps-label">Problème :</span> Règle d'impound de l'<em>American Solar Car Challenge 2026</em> : empêcher l'accès aux connecteurs d'alimentation de la batterie.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> Couvercles en impression 3D permettant de bloquer l'accès aux connecteurs (détails à compléter).</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Couvercles en impression 3D permettant de bloquer l'accès aux connecteurs.</p>
         </div>
       </div>
       <div class="media-grid"></div>
     </article>
 
-    <article class="project" data-project="05" data-imgs="1.jpg" data-size="lg" data-fit="contain">
-      <div>
-        <h3 class="project-title">
-          <span class="project-num"></span>
-          <span>Accessoires esthétiques pour robot</span>
-        </h3>
-        <div class="ps-list">
-          <p class="ps-item"><span class="ps-label">Problème :</span> Robot fabriqué en tôle (<em>sheet metal</em>), donc ne ressemblant pas assez à un dragon.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> Conception et ajout d'accessoires en impression 3D.</p>
-        </div>
-      </div>
-      <div class="media-grid"></div>
-    </article>
-
-    <article class="project" data-project="06" data-imgs="1.jpg, 2.jpg, 3.jpg" data-weights="1, 1, 1" data-height="190px">
+    <article class="project" data-folder="manette" data-imgs="1.jpg, 2.jpg, 3.jpg" data-weights="1, 1, 1" data-height="190px" data-captions="Manette assemblée | Coupe CAO | PCB et batterie" data-tags="Impression 3D, USB-C, Intégration PCB">
       <div>
         <h3 class="project-title">
           <span class="project-num"></span>
@@ -692,60 +681,60 @@
       <div class="media-grid"></div>
     </article>
 
-    <article class="project" data-project="07" data-imgs="1.jpg, 2.jpg, 3.jpg, 4.jpg, 5.jpg, 6.jpg" data-cols="3" data-height="185px">
+    <article class="project" data-folder="dragon-cao" data-imgs="1.jpg" data-size="lg" data-fit="contain" data-captions="Modèle CAO du robot dragon" data-tags="CAO, Impression 3D">
       <div>
         <h3 class="project-title">
           <span class="project-num"></span>
-          <span>Chariot élévateur avec cric</span>
+          <span>Accessoires esthétiques pour robot dragon</span>
         </h3>
         <div class="ps-list">
-          <p class="ps-item"><span class="ps-label">Problème :</span> Soulever et déplacer des charges lourdes. Avec un seul cric, la plateforme était instable à cause des jeux mécaniques.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> Chariot équipé d'un cric (conception du cric et de l'assemblage complet). Des roulements à billes linéaires ont été combinés aux poignées extensibles afin d'offrir deux guides au cric et éliminer l'instabilité. J'ai également réalisé les tests de facilité d'utilisation (ergonomie) avec <em>CATIA Human Design</em>.</p>
+          <p class="ps-item"><span class="ps-label">Problème :</span> Robot fabriqué en tôle (<em>sheet metal</em>), donc ne ressemblant pas assez à un dragon.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Conception et ajout d'accessoires en impression 3D.</p>
         </div>
       </div>
       <div class="media-grid"></div>
     </article>
 
-    <!-- SECTION 2 : FABRICATION MANUELLE À L'ATELIER -->
-    <h2>Projets de fabrication manuelle à l'atelier (outils manuels)</h2>
-
-    <article class="project" data-project="08" data-imgs="1.jpg, 2.jpg" data-height="260px">
+    <article class="project" data-folder="batterie" data-imgs="1.jpg" data-size="md" data-status="En cours" data-hidden="true">
       <div>
         <h3 class="project-title">
           <span class="project-num"></span>
-          <span>Gabarit d'habitacle en PVC <span class="project-meta">· Bridgestone World Solar Challenge 2027</span></span>
+          <span>Batterie de la voiture solaire <span class="project-meta">· Esteban 13</span></span>
         </h3>
         <div class="ps-list">
-          <p class="ps-item"><span class="ps-label">Problème :</span> Fabriquer un gabarit (<em>PVC Pat</em>) selon les règles du <em>Bridgestone World Solar Challenge 2027</em> pour tester l'espace d'un occupant dans le véhicule.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> Afin de limiter la quantité de tuyaux en PVC à acheter, utilisation de restants de carton pour compléter le gabarit.</p>
+          <p class="ps-item"><span class="ps-label">Problème :</span> Conception de la batterie de la voiture solaire Esteban 13.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> En cours…</p>
         </div>
       </div>
       <div class="media-grid"></div>
     </article>
 
-    <article class="project" data-project="09" data-imgs="1.jpg" data-size="md">
+    <!-- SECTION 2 : FABRICATION EN ATELIER -->
+    <h2>Fabrication en atelier</h2>
+
+    <article class="project" data-folder="pvc-pat" data-imgs="1.jpg, 2.jpg" data-height="260px" data-captions="Tête PVC Pat | Gabarit en atelier" data-tags="PVC, Carton, BWSC 2027">
+      <div>
+        <h3 class="project-title">
+          <span class="project-num"></span>
+          <span>Gabarit d'habitacle en PVC (<em>PVC Pat</em>) <span class="project-meta">· Bridgestone World Solar Challenge 2027</span></span>
+        </h3>
+        <div class="ps-list">
+          <p class="ps-item"><span class="ps-label">Problème :</span> Fabriquer un gabarit selon les règles du <em>BWSC 2027</em> pour vérifier l'espace d'un occupant, en limitant les achats de PVC.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Structure assemblée en PVC et complétée avec des restants de carton.</p>
+        </div>
+      </div>
+      <div class="media-grid"></div>
+    </article>
+
+    <article class="project" data-folder="chevalet" data-imgs="1.jpg" data-size="md" data-captions="Chevalet avec renforts" data-tags="Bois de récupération, Outils d'atelier">
       <div>
         <h3 class="project-title">
           <span class="project-num"></span>
           <span>Chevalet d'atelier en bois de récupération</span>
         </h3>
         <div class="ps-list">
-          <p class="ps-item"><span class="ps-label">Problème :</span> Chevalet perdu en compétition ; besoin d'en refaire un avec les retailles et restants de bois disponibles à l'atelier pour économiser.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> Comme il ne restait plus de plaque assez épaisse pour le deuxième chevalet, son moment d'inertie était trop bas ; ajout de renforts pour empêcher la flexion.</p>
-        </div>
-      </div>
-      <div class="media-grid"></div>
-    </article>
-
-    <article class="project" data-project="10" data-imgs="1.jpg" data-size="md">
-      <div>
-        <h3 class="project-title">
-          <span class="project-num"></span>
-          <span>Boîtiers en composites</span>
-        </h3>
-        <div class="ps-list">
-          <p class="ps-item"><span class="ps-label">Problème :</span> Protéger les cartes de circuits imprimés tout en laissant l'accès aux connecteurs, et les intégrer dans un espace restreint.</p>
-          <p class="ps-item"><span class="ps-label">Solution :</span> Fabrication de boîtiers en matériaux composites à l'atelier pour la voiture solaire <strong>Esteban 12</strong>, incluant leur positionnement et la vérification qu'ils entrent dans l'espace disponible.</p>
+          <p class="ps-item"><span class="ps-label">Problème :</span> Chevalet perdu en compétition ; besoin d'en refaire un avec les retailles de bois disponibles à l'atelier.</p>
+          <p class="ps-item"><span class="ps-label">Solution :</span> Faute de plaque assez épaisse pour le deuxième chevalet, son moment quadratique (d'inertie de section) était trop bas ; ajout de renforts pour empêcher la flexion.</p>
         </div>
       </div>
       <div class="media-grid"></div>
@@ -754,10 +743,14 @@
   </div>
 
   <script>
-    const IMG_CACHE_V = '2';
+    const IMG_CACHE_V = '3';
+    let visibleCount = 0;
 
-    document.querySelectorAll('.project[data-project]').forEach((card) => {
-      const id = card.getAttribute('data-project').trim();
+    document.querySelectorAll('.project').forEach((card) => {
+      const folder = (card.getAttribute('data-folder') || card.getAttribute('data-project') || '').trim();
+      if (!folder) return;
+      const isHidden = card.getAttribute('data-hidden') === 'true';
+      const displayNum = isHidden ? '' : String(++visibleCount).padStart(2, '0');
       const rawImgs = card.getAttribute('data-imgs') || '1.jpg';
       const files = rawImgs.split(',').map((s) => s.trim()).filter(Boolean);
 
@@ -784,7 +777,7 @@
       }
 
       const badge = card.querySelector('.project-num');
-      if (badge) badge.textContent = id;
+      if (badge) badge.textContent = displayNum;
 
       const pos = (card.getAttribute('data-pos') || '').trim();
       if (pos === 'bottom' || pos === 'top') {
@@ -874,14 +867,14 @@
         box.className = 'media';
 
         const img = document.createElement('img');
-        img.src = `images/${id}/${file}?v=${IMG_CACHE_V}`;
-        img.alt = captions[idx] || `Projet ${id} — image ${idx + 1}`;
+        img.src = `images/${folder}/${file}?v=${IMG_CACHE_V}`;
+        img.alt = captions[idx] || `Projet ${displayNum || folder} — image ${idx + 1}`;
         if (cropPos) img.style.objectPosition = cropPos;
         if (rotations[idx]) img.style.transform = `rotate(${rotations[idx]}deg)`;
         img.onload = () => box.classList.add('has-img');
         img.onerror = () => {
           img.remove();
-          box.innerHTML = `<span>images/${id}/${file}</span>`;
+          box.innerHTML = `<span>images/${folder}/${file}</span>`;
         };
         img.addEventListener('click', () => {
           if (!box.classList.contains('has-img')) return;
